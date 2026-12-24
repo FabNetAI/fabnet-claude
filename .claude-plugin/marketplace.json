@@ -1,0 +1,16 @@
+{
+  "name": "fabnet",
+  "description": "Plugins from FabNet.ai: get custom parts quoted and made.",
+  "owner": {
+    "name": "FabNet AI Inc.",
+    "email": "hello@fabnet.ai"
+  },
+  "plugins": [
+    {
+      "name": "fabnet-ai",
+      "displayName": "FabNet.ai",
+      "source": "./",
+      "description": "Get real prices from fabrication shops for a custom part, compare the offers, and order the one you choose."
+    }
+  ]
+}

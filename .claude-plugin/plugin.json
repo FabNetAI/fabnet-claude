@@ -1,0 +1,24 @@
+{
+  "name": "fabnet-ai",
+  "displayName": "FabNet.ai",
+  "version": "1.0.0",
+  "description": "Get real prices from fabrication shops for a custom part (3D printing, CNC, sheet metal, laser cutting, stickers), compare the offers, and order the one you choose.",
+  "author": {
+    "name": "FabNet AI Inc.",
+    "email": "hello@fabnet.ai",
+    "url": "https://agenticfabricationnetwork.ai"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://agenticfabricationnetwork.ai",
+  "keywords": [
+    "fabrication",
+    "manufacturing",
+    "3d printing",
+    "cnc",
+    "sheet metal",
+    "laser cutting",
+    "stickers",
+    "quotes"
+  ],
+  "privacyPolicyUrl": "https://agenticfabricationnetwork.ai/privacy"
+}

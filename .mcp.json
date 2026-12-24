@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fabnet": {
+      "type": "http",
+      "url": "https://agenticfabricationnetwork.ai/mcp"
+    }
+  }
+}
