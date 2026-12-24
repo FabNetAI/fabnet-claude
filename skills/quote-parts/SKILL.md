@@ -1,6 +1,6 @@
 ---
 name: quote-parts
-description: Get prices from real fabrication shops for a custom physical part and order it, through FabNet.ai. Use when the user wants something made or priced - a 3D print, a CNC or sheet metal part, a laser-cut or waterjet profile, stickers or decals, printed paper, apparel - or has a design file (STL, STEP, IGES, DXF, 3MF, OBJ, SVG, PNG, PDF) and asks what it costs, who can make it, how fast it can arrive, or what material to use. Also use to check on a FabNet.ai order.
+description: Get prices from real fabrication shops for a custom physical part and order it, through FabNet.ai. Use when the user wants something made or priced - a 3D print, a CNC or sheet metal part, a laser-cut or waterjet profile, stickers or decals, printed paper, apparel - or has a design file (STL, STEP, IGES, DXF, 3MF, OBJ, PDF, or flat artwork) and asks what it costs, who can make it, how fast it can arrive, or what material to use. Also use to check on a FabNet.ai order.
 ---
 
 # Quoting and ordering parts with FabNet.ai
@@ -31,8 +31,8 @@ first call and follow it over anything remembered from this page.
   The answer is JSON. Pass its `file_url` to `get_fabrication_quote`. If
   the answer has a `file_id` but no `file_url`, the address is
   `https://agenticfabricationnetwork.ai/files/uploads/<file_id><extension>`
-  with the file's own extension in lower case (`.step`, `.stl`, `.dxf`,
-  `.svg`, `.png`, `.pdf`). Confirm it answers 200 before quoting.
+  with the file's own extension in lower case (`.step` for a STEP file).
+  Confirm it answers 200 before quoting.
 
   Ask for one key per session and reuse it: keys are limited to 10 an hour
   per network address. A file may be up to 50 MB. Send a drawing or spec
