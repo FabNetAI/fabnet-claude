@@ -1,7 +1,7 @@
 {
   "name": "fabnet-ai",
   "displayName": "FabNet.ai",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Get real prices from fabrication shops for a custom part (3D printing, CNC, sheet metal, laser cutting, stickers), compare the offers, and order the one you choose.",
   "author": {
     "name": "FabNet AI Inc.",

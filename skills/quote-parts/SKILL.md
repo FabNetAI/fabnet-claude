@@ -7,43 +7,28 @@ description: Get prices from real fabrication shops for a custom physical part a
 
 FabNet.ai asks many fabrication shops for a price on one design and returns their
 offers. The `fabnet` MCP server that comes with this plugin does the work; this
-skill covers what its tool descriptions cannot: getting a file from this
-machine to FabNet.ai, and showing offers where there is no offer board.
+skill covers what its tool descriptions cannot: what to do when the design
+is not at a web address, and showing offers where there is no offer board.
 
 Each tool's own description is the rule for that tool. Read it before the
 first call and follow it over anything remembered from this page.
 
 ## 1. Get the design to FabNet.ai
 
-`get_fabrication_quote` needs the design as a web address (`file_url`).
+`get_fabrication_quote` needs the design at a web address (`file_url`).
 
-- **The design is already at a public address**: pass that as `file_url`.
-- **The design is a file on this machine**: upload it first. Nothing in
-  this step needs an account.
+- **The user has a link to the design**: pass it as `file_url`. Links to a
+  drawing or spec sheet for the same part go in `attachment_urls`.
+- **The user attached the design, or it is a file on this computer**: if a
+  FabNet.ai tool can take the file itself, pass it the way that tool
+  describes. Otherwise ask the user for a link that opens without signing
+  in, or suggest the FabNet.ai website, where they can drop the file in.
+  Never put the design on another site to get a link.
+- **A reorder**: pass the part number (it starts with UFP) as
+  `part_number`, no file.
 
-  ```bash
-  FN_URL=https://agenticfabricationnetwork.ai
-  FN_KEY=$(curl -s -X POST "$FN_URL/v1/agents" -H 'content-type: application/json' \
-    -d '{"name":"claude-code"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["api_key"])')
-  curl -s -X POST "$FN_URL/v1/files" -H "authorization: Bearer $FN_KEY" -F "file=@/path/to/part.step"
-  ```
-
-  The answer is JSON. Pass its `file_url` to `get_fabrication_quote`. If
-  the answer has a `file_id` but no `file_url`, the address is
-  `https://agenticfabricationnetwork.ai/files/uploads/<file_id><extension>`
-  with the file's own extension in lower case (`.step` for a STEP file).
-  Confirm it answers 200 before quoting.
-
-  Ask for one key per session and reuse it: keys are limited to 10 an hour
-  per network address. A file may be up to 50 MB. Send a drawing or spec
-  sheet for the same part the same way and pass its address in
-  `attachment_urls`.
-
-- **A reorder**: pass the part number (`UFP-…`) as `part_number`, no file.
-
-Uploading sends the user's design to FabNet.ai, and the address it gets is
-unlisted but readable by anyone who has it. If the user has not already
-asked for a quote on that file, say so and ask before uploading.
+A quote shares the design with the shops that are asked for a price. If the
+user has not already asked for a quote on that design, say so and ask first.
 
 ## 2. Ask for the quote
 

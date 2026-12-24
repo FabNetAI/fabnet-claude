@@ -5,47 +5,47 @@ offers, and order the one you choose, without leaving Claude. Works for 3D
 printing, CNC machining, sheet metal, laser cutting, stickers and decals,
 printed paper, and apparel.
 
-## Install
+## Get started
 
-In Claude Code:
+Open [FabNet.ai in Claude's directory](https://claude.ai/directory/connectors/fabnet-ai)
+and connect it. There is no account to create and nothing to sign in to.
+Quotes are free.
 
-```
-/plugin install fabnet-ai --marketplace FabNetAI/fabnet-claude
-```
+Then share a link to your design and say what you need:
 
-On claude.ai, in the desktop app or in Cowork: open **Customize > Plugins >
-Add > Add marketplace**, enter `FabNetAI/fabnet-claude`, and add FabNet.ai.
-
-Then ask for what you need:
-
-- "How much to 3D print `bracket.stl` in something stronger than PLA?"
-- "Get me quotes for 10 of `plate.step` in 6061, anodized, shipped to 78701 by Friday."
+- "How much to 3D print this part in something stronger than PLA?"
+- "Get me quotes for 10 of this plate in 6061 aluminum, anodized, shipped to 78701 by Friday."
 - "What aluminum sheet thicknesses can I get laser cut?"
 
-## What is in it
+The link has to open without signing in. If you only have the file and
+Claude cannot send it, drop it in at [fabnet.ai](https://fabnet.ai/) instead.
 
-| Part | What it does |
-|---|---|
-| `.mcp.json` | Connects Claude to FabNet.ai's server at `https://agenticfabricationnetwork.ai/mcp`. No account, no login. |
-| `skills/quote-parts` | Tells Claude how to send a file from your machine to FabNet.ai, lay out the offers, and hand you the payment link. |
+## What happens next
 
-The plugin holds no code. Quotes are free. Choosing an offer gives a link
-to an order page on agenticfabricationnetwork.ai; payment and the shipping
-address are entered on a hosted payment page run by Stripe, never in the
-chat.
+1. FabNet.ai asks the shops that can make your part and shows their prices,
+   shipping options, arrival dates and ratings.
+2. Narrow the offers in plain language: a material, a finish, a deadline, a
+   budget.
+3. Pick an offer and Claude gives you a link to an order page. You enter
+   your address and pay there, on a secure page run by Stripe, never in the
+   chat. Nothing is ordered until you pay.
+4. Ask Claude about your order any time, using the order number from your
+   receipt.
 
-## What leaves your machine
+Shipping is to addresses in the United States.
 
-To quote a design file that is on your machine, Claude uploads it to FabNet.ai.
-The stored file gets an unlisted address that anyone holding it can read.
-FabNet.ai shares the design with the shops it asks for a price.
+## What is shared
 
-- Privacy: https://agenticfabricationnetwork.ai/privacy
-- Terms: https://agenticfabricationnetwork.ai/terms
-- Support: https://agenticfabricationnetwork.ai/support
+FabNet.ai receives your design and the details of your request, and shares
+them with the shops it asks for a price. The stored design has an unlisted
+address that anyone holding it can open, so do not send a design you must
+keep confidential.
+
+Read the [privacy policy](https://agenticfabricationnetwork.ai/privacy) and
+the [terms](https://agenticfabricationnetwork.ai/terms), or get
+[support](https://agenticfabricationnetwork.ai/support).
 
 ## License
 
 Copyright (c) 2026 FabNet AI Inc. All rights reserved. You may install and
 use this plugin with FabNet.ai; you may not copy, change or redistribute it.
-See [LICENSE](LICENSE).
